@@ -3,67 +3,62 @@
 # Suppressed advisories must be re-evaluated: track issue #40
 # (https://github.com/My-MC/surreal-knowledge-base/issues/40) and drop each
 # entry here once upstream publishes a fixed release.
+#
+# Every ignored advisory below must carry a "Re-evaluate on or before" date
+# comment so the CI deadline gate can verify the suppression is still current.
 
 [advisories]
 ignore = [
     # ammonia via surrealdb-core: no fixed 4.1.x/4.2.x release compatible with
     # surrealdb 3.2.4; requires surrealdb >= 4 or an ammonia major bump.
-    # Re-evaluate on or before 2027-02-28 (tracking issue #40).
-    "RUSTSEC-2021-0157",
-    "RUSTSEC-2021-0158",
-    "RUSTSEC-2026-0373",
-    "RUSTSEC-2026-0533",
+    "RUSTSEC-2021-0157", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2021-0158", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0373", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0533", # Re-evaluate on or before 2027-02-28
 
     # crypto-bigint / ctutils / curve25519-dalek via jsonwebtoken 0.16 ->
     # elliptic-curve / ed25519-dalek. Upgrading requires a jsonwebtoken major
     # release that is not yet available; tracked in issue #40.
-    # Re-evaluate on or before 2027-02-28.
-    "RUSTSEC-2026-0385",
-    "RUSTSEC-2026-0387",
-    "RUSTSEC-2026-0620",
+    "RUSTSEC-2026-0385", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0387", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0620", # Re-evaluate on or before 2027-02-28
 
     # rmcp via skb-mcp: 3.1.4 has known HTTP/OAuth advisories. Dependabot PR
     # #66 will handle the upgrade once API-compatible (>=3.9.0).
-    # Re-evaluate on or before 2027-02-28 (tracking issue #40).
-    "RUSTSEC-2026-0457",
-    "RUSTSEC-2026-0461",
-    "RUSTSEC-2026-0462",
+    "RUSTSEC-2026-0457", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0461", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0462", # Re-evaluate on or before 2027-02-28
 
-    # surrealdb / surrealdb-core / surrealkv: fixes require surrealdb 3.3.0+ and
-    # surrealdb-core 4.0.0+. SurrealDB 3.3.0 changes transaction semantics and
-    # needs a dedicated upgrade task; 4.x is a major upgrade. Re-evaluate on or
-    # before 2027-02-28 (tracking issue #40).
-    "RUSTSEC-2026-0452",
-    "RUSTSEC-2026-0453",
-    "RUSTSEC-2026-0454",
+    # surrealdb / surrealdb-core / surrealkv: fixes require surrealdb 3.3.0+
+    # and surrealdb-core 4.0.0+. SurrealDB 3.3.0 changes transaction semantics
+    # and needs a dedicated upgrade task; 4.x is a major upgrade.
+    "RUSTSEC-2026-0452", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0453", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0454", # Re-evaluate on or before 2027-02-28
 
     # url via reqwest/hyper-rustls: upgrade blocked because reqwest 0.13.x
-    # pins url 2.5.8. Re-evaluate on or before 2027-02-28 (tracking issue #40).
-    "RUSTSEC-2026-0592",
+    # pins url 2.5.8.
+    "RUSTSEC-2026-0592", # Re-evaluate on or before 2027-02-28
 
     # rkyv via surrealdb-core: no fixed 0.7.x release; 0.8 is breaking.
-    # Re-evaluate on or before 2027-02-28 (tracking issue #40).
-    "RUSTSEC-2026-0235",
+    "RUSTSEC-2026-0235", # Re-evaluate on or before 2027-02-28
 
     # rsa via jsonwebtoken -> ring -> rsa (timing sidechannel). Fixed in 0.10.x
     # which is a breaking upgrade for jsonwebtoken ecosystem.
-    # Re-evaluate on or before 2027-02-28 (tracking issue #40).
-    "RUSTSEC-2023-0071",
+    "RUSTSEC-2023-0071", # Re-evaluate on or before 2027-02-28
 
     # webpki-roots / webpki-root-certs via rustls-webpki / rustls. Bundled root
     # certificate update; will ride along with a future rustls upgrade.
-    # Re-evaluate on or before 2027-02-28 (tracking issue #40).
-    "RUSTSEC-2026-0381",
-    "RUSTSEC-2026-0383",
+    "RUSTSEC-2026-0381", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0383", # Re-evaluate on or before 2027-02-28
 
     # zip via lopdf/pdf-extract: extraction path handling and symlink issues.
     # Fixing requires zip >= 9.x which is breaking; tracked separately for the
     # PDF ingest path (no untrusted zip extraction in this project).
-    # Re-evaluate on or before 2027-02-28 (tracking issue #40).
-    "RUSTSEC-2026-0367",
-    "RUSTSEC-2026-0368",
-    "RUSTSEC-2026-0369",
-    "RUSTSEC-2026-0429",
-    "RUSTSEC-2026-0545",
-    "RUSTSEC-2026-0548",
+    "RUSTSEC-2026-0367", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0368", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0369", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0429", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0545", # Re-evaluate on or before 2027-02-28
+    "RUSTSEC-2026-0548", # Re-evaluate on or before 2027-02-28
 ]
