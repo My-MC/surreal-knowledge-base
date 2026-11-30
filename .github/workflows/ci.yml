@@ -21,6 +21,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
       - name: Cargo check
         run: cargo check --workspace
@@ -84,7 +86,7 @@ jobs:
           cargo tree --features ort -p skb-core -i native-tls 2>&1 | grep -q "did not match"
 
   msrv:
-    name: MSRV check (1.88)
+    name: MSRV check (1.95.0)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -93,10 +95,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@1.88
+      - uses: dtolnay/rust-toolchain@1.95.0
       - uses: Swatinem/rust-cache@v2
       - name: MSRV Cargo check
-        run: cargo check --workspace
+        run: cargo check --locked --workspace --all-targets
 
   web-e2e:
     name: Web E2E
@@ -185,6 +187,9 @@ jobs:
       - name: Build release (with ort)
         env:
           ORT_CACHE_DIR: ${{ runner.temp }}/ort-cache
+          # ort-sys rc.13 assumes the old Cargo OUT_DIR layout when copying
+          # DirectML.dll. Remove this once ort-sys supports Cargo 1.100+.
+          __CARGO_TEMPORARY_BUILD_DIR_NEW_LAYOUT_OPT_OUT: ${{ runner.os == 'Windows' && '1' || '' }}
         run: cargo build --release -p skb-mcp --features ort --target ${{ matrix.target }}
       - name: Verify no OpenSSL dependency (release)
         run: |
