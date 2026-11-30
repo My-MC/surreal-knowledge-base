@@ -17,6 +17,7 @@
 
 ## Build
 
+- Minimum supported Rust version: 1.95.0 (also the default toolchain and Docker builder).
 - Default build: `cargo build --workspace` (uses MockEmbedder, no ONNX Runtime required)
 - With real embeddings: `cargo build --workspace --features ort -p skb-mcp`
   - ort 2.0-rc statically links ONNX Runtime via `download-binaries` (pyke.io prebuilt static libs).

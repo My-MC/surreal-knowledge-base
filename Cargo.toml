@@ -4,10 +4,8 @@ members = ["crates/skb-core", "crates/skb-cli", "crates/skb-mcp", "crates/skb-se
 exclude = ["spike"]
 
 [workspace.package]
-# MSRV: direct deps require 1.88 (rmcp, lopdf, time, serial_test pinned to 3.2.0).
-# Transitive max is 1.94 via fastnum (pulled by surrealdb). Uses
-# usize::is_multiple_of (stabilized 1.87).
-rust-version = "1.88"
+# MSRV: locked transitive graph now requires Rust 1.95.0.
+rust-version = "1.95"
 
 [workspace.dependencies]
 schemars = { version = "1.2", features = ["derive"] }
