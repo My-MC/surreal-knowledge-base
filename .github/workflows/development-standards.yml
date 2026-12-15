@@ -1,0 +1,10 @@
+name: Development standards
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  standards:
+    uses: My-MC/development-standards/.github/workflows/policy.yml@9376e72605ff892c4ed0a896f897b03c81121d19 # v1.0.0
