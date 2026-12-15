@@ -87,3 +87,5 @@ For version-specific docs, use `/org/project/version` from the `library` output 
 
 If a command fails with a quota error, inform the user and suggest `npx ctx7@0.5.8 login` or setting `CONTEXT7_API_KEY` env var for higher limits. Do not silently fall back to training data.
 <!-- context7 -->
+
+Use GitHub Flow and Conventional Commits for commits and PR titles. Push verified milestones to the working branch. With explicit approval, squash small fixes or preserve meaningful history with a merge commit; avoid Rebase Merge.
